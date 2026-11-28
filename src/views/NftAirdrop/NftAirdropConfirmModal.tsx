@@ -144,7 +144,7 @@ const NftAirdropConfirmModal = (props: {
                     count: sendable.length,
                     criteria,
                     description,
-                });
+                }, txHashes);
 
                 // The backend reads the collection, sender and recipients from
                 // the transfer txs; only the hashes and the text go up.
