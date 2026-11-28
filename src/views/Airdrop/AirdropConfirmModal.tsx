@@ -344,15 +344,15 @@ const AirdropConfirmModal = (props: {
                 ? `${friendlySymbol} (${props.tokenAddress})`
                 : props.tokenAddress
 
-            // The latest hash: earlier ones may come from a resumed run and be
-            // too old for the backend's freshness check.
+            // The latest hash passes the backend's freshness check (earlier ones
+            // may come from a resumed run); the rest let it count every recipient.
             if (currentNetwork == "mainnet") await sendTrippyAlert("airdrop", txHashes[txHashes.length - 1], connectedAddress, {
                 partial: partialNote,
                 token: tokenLabel,
                 participants: paidRecipients.length,
                 criteria: props.criteria,
                 description: props.description,
-            })
+            }, txHashes)
 
             // Persist a log whenever at least one tx landed, so the hashes are
             // never orphaned — including partial runs. The backend reads who
